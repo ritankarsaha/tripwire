@@ -1,0 +1,25 @@
+[package]
+name = "tripwire-cli"
+description = "Tripwire: scan a repository before you open or run it. Never executes scanned code."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+readme = "../../README.md"
+keywords.workspace = true
+categories.workspace = true
+
+[[bin]]
+name = "tripwire"
+path = "src/main.rs"
+
+[dependencies]
+tripwire-core.workspace = true
+tripwire-ingest.workspace = true
+clap.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,10 @@
+[package]
+name = "tripwire-intel"
+description = "Defanged indicator-of-compromise list loader for Tripwire."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true

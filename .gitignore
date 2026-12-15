@@ -1,0 +1,15 @@
+# private notes: never commit
+/private/
+
+# rust
+/target/
+
+# secrets
+.env
+.env.*
+*.pem
+*.key
+
+docs
+private
+CLAUDE.md
