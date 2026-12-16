@@ -6,5 +6,12 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 
+[dependencies]
+tripwire-core.workspace = true
+tripwire-parse = { path = "../tripwire-parse", version = "0.1.0" }
+
+[dev-dependencies]
+tempfile.workspace = true
+
 [lints]
 workspace = true
