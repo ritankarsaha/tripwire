@@ -13,6 +13,8 @@ categories = ["command-line-utilities", "development-tools"]
 [workspace.dependencies]
 tripwire-core = { path = "crates/tripwire-core", version = "0.1.0" }
 tripwire-ingest = { path = "crates/tripwire-ingest", version = "0.1.0" }
+tripwire-parse = { path = "crates/tripwire-parse", version = "0.1.0" }
+tripwire-rules = { path = "crates/tripwire-rules", version = "0.1.0" }
 
 clap = { version = "4", features = ["derive"] }
 serde = { version = "1", features = ["derive"] }
