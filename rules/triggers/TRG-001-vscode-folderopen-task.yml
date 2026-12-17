@@ -1,0 +1,32 @@
+id: TRG-001
+kind: trigger
+title: VS Code task runs when the folder opens
+severity: high
+confidence: 0.9
+applies_to:
+  - "**/.vscode/tasks.json"
+  - "*.code-workspace"
+match:
+  parser: jsonc
+  each:
+    - tasks[*]
+    - tasks.tasks[*]
+  where: 'runOptions.runOn == "folderOpen"'
+extract:
+  command: command
+  args: args
+  osx: osx.command
+  linux: linux.command
+  windows: windows.command
+explain: A task configured this way runs a command as soon as you open the folder and trust it, before you have read any code. Fake-recruiter repositories use it to start their first-stage loader.
+precautions:
+  - Do not open this folder in VS Code or Cursor. Read it with a plain viewer or on the hosting site instead.
+  - Read the task command before trusting the workspace, and keep Workspace Trust prompts on.
+  - Open take-home repositories only in a throwaway VM or cloud environment that holds none of your credentials.
+benign_when:
+  - 'command matches "^(tsc|eslint)( [\w@./=:-]+)*$" and not osx exists and not linux exists and not windows exists and (not args exists or args matches "^[\w@./=:, -]*$")'
+references:
+  - https://www.devclass.com/development/2026/01/22/vs-code-tasks-config-file-abused-to-run-malicious-code/4079547
+tests:
+  positive: fixtures/malicious/vscode-folderopen-task
+  negative: fixtures/benign/vscode-folderopen-tsc-watch

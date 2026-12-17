@@ -1,0 +1,30 @@
+id: TRG-005
+kind: trigger
+title: Build or dev config uses dynamic execution
+severity: medium
+confidence: 0.4
+applies_to:
+  - next.config.*
+  - vite.config.*
+  - webpack.config.*
+  - jest.config.*
+  - eslint.config.*
+  - .eslintrc.js
+  - .eslintrc.cjs
+  - postcss.config.*
+  - babel.config.*
+  - Makefile
+  - GNUmakefile
+  - conftest.py
+match:
+  parser: text
+  regex: '\b(eval|new\s+Function)\s*\(|require\(\s*["\x27](node:)?child_process["\x27]\s*\)|from\s+["\x27](node:)?child_process["\x27]|\bos\.system\s*\(|\bsubprocess\.(Popen|run|call|check_output)\b|\b(curl|wget)\b[^|\n]*\|\s*(ba)?sh\b'
+explain: Build, dev and test configuration files run when you build, start the dev server, lint or test. This one calls eval, spawns processes or pipes a download into a shell, which is how a booby-trapped config loads a hidden second stage. Many legitimate configs also spawn processes, so treat it as a prompt to read the file.
+precautions:
+  - Read the matched lines and anything they load before running npm run dev, build, lint or test.
+  - Do not run the project outside a throwaway VM until you understand what this file executes.
+references:
+  - https://github.com/nayrosk/Fake-Recruiter-Malware-Analysis
+tests:
+  positive: fixtures/malicious/build-config-dynamic-exec
+  negative: fixtures/benign/build-config-plain

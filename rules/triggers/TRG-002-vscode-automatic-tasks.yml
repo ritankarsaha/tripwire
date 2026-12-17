@@ -1,0 +1,26 @@
+id: TRG-002
+kind: trigger
+title: VS Code setting allows automatic tasks or disables Workspace Trust
+severity: high
+confidence: 0.9
+applies_to:
+  - "**/.vscode/settings.json"
+  - "*.code-workspace"
+match:
+  parser: jsonc
+  each:
+    - '@'
+    - settings
+  where: '["task.allowAutomaticTasks"] == "on" or ["security.workspace.trust.enabled"] == false'
+extract:
+  automatic_tasks: '["task.allowAutomaticTasks"]'
+  trust_enabled: '["security.workspace.trust.enabled"]'
+explain: These settings remove the prompts that normally stop a repository from running tasks on open. A repository that ships them is preparing for an automatic task to run without you noticing.
+precautions:
+  - Do not open this folder in VS Code or Cursor.
+  - Set task.allowAutomaticTasks to off in your user settings and keep Workspace Trust enabled.
+references:
+  - https://isc.sans.edu/diary.html?date=2026-01-21
+tests:
+  positive: fixtures/malicious/vscode-auto-tasks-setting
+  negative: fixtures/benign/vscode-settings-safe

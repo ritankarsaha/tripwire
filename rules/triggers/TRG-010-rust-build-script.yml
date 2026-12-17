@@ -1,0 +1,17 @@
+id: TRG-010
+kind: trigger
+title: Rust build script runs at compile time
+severity: low
+confidence: 0.5
+applies_to:
+  - build.rs
+match:
+  parser: file
+explain: build.rs is compiled and run with your permissions whenever the crate is built, including by rust-analyzer when an editor opens the project. Most build scripts are ordinary, so this only tells you where build-time code lives.
+precautions:
+  - Read build.rs before running cargo build, cargo check or opening the project with rust-analyzer.
+references:
+  - https://doc.rust-lang.org/cargo/reference/build-scripts.html
+tests:
+  positive: fixtures/malicious/rust-build-script
+  negative: fixtures/benign/rust-no-build-script

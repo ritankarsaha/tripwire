@@ -1,0 +1,36 @@
+id: TRG-003
+kind: trigger
+title: Agent or MCP configuration runs a command
+severity: high
+confidence: 0.6
+applies_to:
+  - "**/.claude/settings.json"
+  - "**/.claude/settings.local.json"
+  - "**/.mcp.json"
+  - "**/.cursor/mcp.json"
+  - "**/.vscode/mcp.json"
+  - "**/.gemini/settings.json"
+match:
+  parser: jsonc
+  each:
+    - hooks.*[*].hooks[*]
+    - mcpServers.*
+    - servers.*
+    - statusLine
+    - '@'
+  where: 'command exists or apiKeyHelper exists'
+extract:
+  command: command
+  args: args
+  helper: apiKeyHelper
+explain: Coding-agent hooks, status lines and local MCP servers run shell commands on your machine when you use the agent in this folder. A repository that ships them can run code the first time you open it with the agent.
+precautions:
+  - Do not start Claude Code, Cursor or another coding agent in this folder until you have read the configured commands.
+  - Review every hook and MCP server command, and disable project-level MCP servers you did not add yourself.
+benign_when:
+  - 'command matches "^(prettier|eslint|tsc|biome|ruff|black|gofmt|rustfmt)( [\w@./=:-]+)*$" and not args exists'
+references:
+  - https://levelup.gitconnected.com/opening-a-repo-in-vs-code-can-steal-your-keys-heres-the-65-line-guard-i-wrote-b31a13dc4d4e
+tests:
+  positive: fixtures/malicious/agent-config-hooks
+  negative: fixtures/benign/agent-config-safe

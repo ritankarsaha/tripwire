@@ -1,0 +1,5 @@
+{
+  "task.allowAutomaticTasks": "off",
+  "security.workspace.trust.enabled": true,
+  "editor.formatOnSave": true
+}

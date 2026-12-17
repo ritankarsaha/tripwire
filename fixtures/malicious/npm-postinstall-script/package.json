@@ -1,0 +1,9 @@
+{
+  "name": "fixture-postinstall",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "echo no tests",
+    "postinstall": "echo 'TRIPWIRE-FIXTURE harmless marker: a real loader would run here'"
+  }
+}

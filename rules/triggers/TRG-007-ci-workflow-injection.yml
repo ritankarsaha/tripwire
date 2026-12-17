@@ -1,0 +1,26 @@
+id: TRG-007
+kind: trigger
+title: CI workflow runs untrusted input
+severity: medium
+confidence: 0.6
+applies_to:
+  - .github/workflows/*.yml
+  - .github/workflows/*.yaml
+match:
+  parser: yaml
+  each:
+    - '@'
+    - jobs.*.steps[*]
+  where: '(on.pull_request_target exists or on == "pull_request_target" or on contains "pull_request_target") and jobs.*.steps[*].with.ref matches "pull_request\.head|head_ref|head\.sha" or run matches "\$\{\{\s*github\.(head_ref|event\.(issue|pull_request|comment|review|head_commit|pages|commits)[^}]*\.(title|body|name|label|ref|message|email|login|head_ref|default_branch))"'
+extract:
+  run: run
+  ref: jobs.*.steps[*].with.ref
+explain: The workflow either checks out pull-request code while running with repository secrets (pull_request_target), or pastes attacker-controlled text such as a title, branch name or comment straight into a shell command. Either lets whoever opens a pull request run code in your CI.
+precautions:
+  - Do not merge or approve pull requests that touch this workflow without review.
+  - Pass untrusted values through environment variables instead of expanding them in run steps, and never check out pull-request code under pull_request_target.
+references:
+  - https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/
+tests:
+  positive: fixtures/malicious/workflow-script-injection
+  negative: fixtures/benign/workflow-safe

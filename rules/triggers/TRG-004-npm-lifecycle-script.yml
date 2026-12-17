@@ -1,0 +1,25 @@
+id: TRG-004
+kind: trigger
+title: npm lifecycle script runs on install
+severity: medium
+confidence: 0.6
+applies_to:
+  - package.json
+match:
+  parser: jsonc
+  each: scripts.*
+  where: '$key in ["preinstall", "install", "postinstall", "prepare"]'
+extract:
+  script: '@'
+  name: '$key'
+explain: This script runs automatically when you run npm install in the folder, with your user's permissions and before you have run any of the project's own code.
+precautions:
+  - Do not run npm install in this folder. If you must, use npm install --ignore-scripts inside a throwaway VM.
+  - Read the script, and any file it calls, before installing.
+benign_when:
+  - 'script matches "^(tsc|npx tsc|husky( install)?|node-gyp rebuild|patch-package|ngcc|prisma generate)( [\w@./=:-]+)*$"'
+references:
+  - https://www.esecurityplanet.com/de/news/338-malicious-npm-packages-linked-to-north-korean-hackers/
+tests:
+  positive: fixtures/malicious/npm-postinstall-script
+  negative: fixtures/benign/npm-postinstall-tsc

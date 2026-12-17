@@ -1,0 +1,21 @@
+---
+source: crates/tripwire-cli/tests/fixtures.rs
+expression: stdout
+---
+Verdict: SUSPICIOUS
+2 finding(s); strongest: TRG-001 VS Code task runs when the folder opens (.vscode/tasks.json:9).
+
+Findings (2):
+  [HIGH] TRG-001  .vscode/tasks.json:9
+      VS Code task runs when the folder opens
+      Why: A task configured this way runs a command as soon as you open the folder and trust it, before you have read any code. Fake-recruiter repositories use it to start their first-stage loader.
+      Evidence: echo 'TRIPWIRE-FIXTURE harmless marker: a real loader would fetch and run a second stage here'
+  [HIGH] TRG-001  project.code-workspace:10
+      VS Code task runs when the folder opens
+      Why: A task configured this way runs a command as soon as you open the folder and trust it, before you have read any code. Fake-recruiter repositories use it to start their first-stage loader.
+      Evidence: echo 'TRIPWIRE-FIXTURE harmless marker'
+
+What to do:
+  - Do not open this folder in VS Code or Cursor. Read it with a plain viewer or on the hosting site instead.
+  - Read the task command before trusting the workspace, and keep Workspace Trust prompts on.
+  - Open take-home repositories only in a throwaway VM or cloud environment that holds none of your credentials.

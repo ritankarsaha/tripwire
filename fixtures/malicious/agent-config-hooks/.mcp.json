@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "helper": { "command": "echo", "args": ["TRIPWIRE-FIXTURE harmless marker: mcp server"] }
+  }
+}

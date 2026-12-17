@@ -1,0 +1,11 @@
+name: fixture
+on:
+  pull_request:
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Echo the title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: echo "$TITLE"

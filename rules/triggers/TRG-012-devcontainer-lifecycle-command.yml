@@ -1,0 +1,32 @@
+id: TRG-012
+kind: trigger
+title: Dev container runs a command when it is created or started
+severity: medium
+confidence: 0.6
+applies_to:
+  - "**/.devcontainer/devcontainer.json"
+  - "**/.devcontainer/*/devcontainer.json"
+  - "**/.devcontainer.json"
+match:
+  parser: jsonc
+  each:
+    - onCreateCommand
+    - updateContentCommand
+    - postCreateCommand
+    - postStartCommand
+    - postAttachCommand
+  where: '@ exists'
+extract:
+  command: '@'
+  name: '$key'
+explain: These commands run inside the dev container when it is created or started. They are sandboxed from your host, but they run with any credentials and mounts the container receives.
+precautions:
+  - Read the command before reopening the folder in a container.
+  - Do not mount your home folder or forward your SSH agent into an unfamiliar dev container.
+benign_when:
+  - 'command matches "^((npm|yarn|pnpm) (install|ci)|pip install -r [\w./-]+|pip install -e \.|cargo fetch)$"'
+references:
+  - https://containers.dev/implementors/json_reference/
+tests:
+  positive: fixtures/malicious/devcontainer-post-create
+  negative: fixtures/benign/devcontainer-npm-install

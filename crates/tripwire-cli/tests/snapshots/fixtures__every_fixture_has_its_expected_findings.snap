@@ -1,0 +1,44 @@
+---
+source: crates/tripwire-cli/tests/fixtures.rs
+expression: matrix
+---
+fixtures/malicious/agent-config-hooks  exit=10  "REVIEW"
+    TRG-003 [high] .claude/settings.json:6
+    TRG-003 [high] .mcp.json:3
+fixtures/malicious/build-config-dynamic-exec  exit=10  "REVIEW"
+    TRG-005 [medium] next.config.js:2
+    TRG-005 [medium] next.config.js:5
+fixtures/malicious/devcontainer-initialize-command  exit=20  "SUSPICIOUS"
+    TRG-008 [high] .devcontainer/devcontainer.json:5
+fixtures/malicious/devcontainer-post-create  exit=10  "REVIEW"
+    TRG-012 [medium] .devcontainer/devcontainer.json:4
+fixtures/malicious/git-hook-files  exit=0  "CLEAN"
+    TRG-006 [low] .git/hooks/pre-push
+    TRG-006 [low] .husky/pre-commit
+fixtures/malicious/git-hookspath  exit=10  "REVIEW"
+    TRG-011 [medium] .git/config:3
+fixtures/malicious/npm-postinstall-script  exit=10  "REVIEW"
+    TRG-004 [medium] package.json:7
+fixtures/malicious/python-install-hooks  exit=0  "CLEAN"
+    TRG-009 [low] fixture.pth
+    TRG-009 [low] setup.py
+fixtures/malicious/rust-build-script  exit=0  "CLEAN"
+    TRG-010 [low] build.rs
+fixtures/malicious/vscode-auto-tasks-setting  exit=20  "SUSPICIOUS"
+    TRG-002 [high] .vscode/settings.json:2
+fixtures/malicious/vscode-folderopen-task  exit=20  "SUSPICIOUS"
+    TRG-001 [high] .vscode/tasks.json:9
+    TRG-001 [high] project.code-workspace:10
+fixtures/malicious/workflow-script-injection  exit=10  "REVIEW"
+    TRG-007 [medium] .github/workflows/ci.yml:9
+fixtures/benign/agent-config-safe  exit=0  "CLEAN"
+fixtures/benign/build-config-plain  exit=0  "CLEAN"
+fixtures/benign/devcontainer-npm-install  exit=0  "CLEAN"
+fixtures/benign/git-config-plain  exit=0  "CLEAN"
+fixtures/benign/git-hook-samples-only  exit=0  "CLEAN"
+fixtures/benign/npm-postinstall-tsc  exit=0  "CLEAN"
+fixtures/benign/python-pyproject-only  exit=0  "CLEAN"
+fixtures/benign/rust-no-build-script  exit=0  "CLEAN"
+fixtures/benign/vscode-folderopen-tsc-watch  exit=0  "CLEAN"
+fixtures/benign/vscode-settings-safe  exit=0  "CLEAN"
+fixtures/benign/workflow-safe  exit=0  "CLEAN"

@@ -1,0 +1,25 @@
+id: TRG-008
+kind: trigger
+title: Dev container runs a command on the host before it starts
+severity: high
+confidence: 0.8
+applies_to:
+  - "**/.devcontainer/devcontainer.json"
+  - "**/.devcontainer/*/devcontainer.json"
+  - "**/.devcontainer.json"
+match:
+  parser: jsonc
+  each: initializeCommand
+  where: '@ exists'
+extract:
+  command: '@'
+  name: '$key'
+explain: initializeCommand runs on your own machine, outside the container, when you open the folder in a dev container. It is the one dev container hook that is not sandboxed.
+precautions:
+  - Do not reopen this folder in a container until you have read the initializeCommand.
+  - Open it only inside a throwaway VM or cloud environment.
+references:
+  - https://containers.dev/implementors/json_reference/
+tests:
+  positive: fixtures/malicious/devcontainer-initialize-command
+  negative: fixtures/benign/devcontainer-npm-install

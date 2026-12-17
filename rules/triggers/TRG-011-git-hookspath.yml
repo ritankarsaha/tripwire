@@ -1,0 +1,19 @@
+id: TRG-011
+kind: trigger
+title: Git configuration redirects hooks with core.hooksPath
+severity: medium
+confidence: 0.7
+applies_to:
+  - .git/config
+  - .gitconfig
+match:
+  parser: text
+  regex: '^\s*hooksPath\s*='
+explain: core.hooksPath tells git to run hooks from another directory, which can point at scripts inside the repository so they run on your next commit or checkout.
+precautions:
+  - Run git config --show-origin core.hooksPath and read the scripts it points to before using git in this folder.
+references:
+  - https://git-scm.com/docs/git-config#Documentation/git-config.txt-corehooksPath
+tests:
+  positive: fixtures/malicious/git-hookspath
+  negative: fixtures/benign/git-config-plain

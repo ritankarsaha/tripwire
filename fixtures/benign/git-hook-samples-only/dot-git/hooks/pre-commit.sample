@@ -1,0 +1,3 @@
+#!/bin/sh
+# sample hook shipped with git
+exit 0

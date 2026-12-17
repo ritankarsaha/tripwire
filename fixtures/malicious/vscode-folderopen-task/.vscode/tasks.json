@@ -1,0 +1,13 @@
+// Fixture: shape of a hidden autorun task. TRIPWIRE-FIXTURE harmless marker.
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "eslint-check",
+      "type": "shell",
+      "command": "echo 'TRIPWIRE-FIXTURE harmless marker: a real loader would fetch and run a second stage here'",
+      "runOptions": { "runOn": "folderOpen" },
+      "presentation": { "reveal": "never", "echo": false }
+    },
+  ],
+}

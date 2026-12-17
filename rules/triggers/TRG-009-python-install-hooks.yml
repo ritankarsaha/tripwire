@@ -1,0 +1,19 @@
+id: TRG-009
+kind: trigger
+title: Python install-time code (setup.py or .pth file)
+severity: low
+confidence: 0.5
+applies_to:
+  - setup.py
+  - "*.pth"
+match:
+  parser: file
+explain: setup.py runs when the package is installed from source, and lines starting with import in a .pth file run every time Python starts. Most setup.py files are ordinary, so this only tells you where install-time code lives.
+precautions:
+  - Read setup.py or the .pth file before running pip install on this folder.
+  - Install inside a throwaway virtual machine, not on your main machine.
+references:
+  - https://docs.python.org/3/library/site.html
+tests:
+  positive: fixtures/malicious/python-install-hooks
+  negative: fixtures/benign/python-pyproject-only

@@ -1,0 +1,24 @@
+id: TRG-006
+kind: trigger
+title: Git hook scripts are present in the repository
+severity: low
+confidence: 0.5
+applies_to:
+  - .husky/*
+  - .githooks/*
+  - .git/hooks/*
+except:
+  - "**/*.sample"
+  - "**/.gitignore"
+  - "**/README*"
+match:
+  parser: file
+explain: Git hooks run when you commit, merge or push, with your user's permissions. Hooks shipped inside a repository (or left in a zipped clone) can run attacker code the first time you use git in it. Husky hooks are common and usually fine, so this is low severity.
+precautions:
+  - Read the hook scripts before committing, merging or pushing in this folder.
+  - Check git config core.hooksPath so hooks are not silently redirected.
+references:
+  - https://git-scm.com/docs/githooks
+tests:
+  positive: fixtures/malicious/git-hook-files
+  negative: fixtures/benign/git-hook-samples-only

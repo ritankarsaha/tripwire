@@ -1,0 +1,6 @@
+{
+  // Fixture: TRIPWIRE-FIXTURE harmless marker.
+  "name": "fixture",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "initializeCommand": "echo 'TRIPWIRE-FIXTURE harmless marker: runs on the host'"
+}

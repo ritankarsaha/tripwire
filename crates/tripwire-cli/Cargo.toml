@@ -16,10 +16,15 @@ path = "src/main.rs"
 [dependencies]
 tripwire-core.workspace = true
 tripwire-ingest.workspace = true
+tripwire-rules.workspace = true
 clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
 
 [dev-dependencies]
 tempfile.workspace = true
+insta.workspace = true
+serde_json.workspace = true
 
 [lints]
 workspace = true

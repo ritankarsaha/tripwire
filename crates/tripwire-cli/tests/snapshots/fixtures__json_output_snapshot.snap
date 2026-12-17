@@ -1,0 +1,35 @@
+---
+source: crates/tripwire-cli/tests/fixtures.rs
+expression: "serde_json::to_string_pretty(&json).unwrap()"
+---
+{
+  "complete": true,
+  "exit_code": 10,
+  "files_scanned": 2,
+  "findings": [
+    {
+      "confidence": 0.6,
+      "evidence": "echo 'TRIPWIRE-FIXTURE harmless marker: a real loader would run here'",
+      "explain": "This script runs automatically when you run npm install in the folder, with your user's permissions and before you have run any of the project's own code.",
+      "file": "package.json",
+      "line": 7,
+      "precautions": [
+        "Do not run npm install in this folder. If you must, use npm install --ignore-scripts inside a throwaway VM.",
+        "Read the script, and any file it calls, before installing."
+      ],
+      "references": [
+        "https://www.esecurityplanet.com/de/news/338-malicious-npm-packages-linked-to-north-korean-hackers/"
+      ],
+      "rule_id": "TRG-004",
+      "severity": "medium",
+      "title": "npm lifecycle script runs on install"
+    }
+  ],
+  "footer": "CLEAN means no known pattern matched. It is not a statement that this repository is safe.",
+  "schema_version": 1,
+  "skipped_symlinks": [],
+  "tool": "tripwire",
+  "verdict": "REVIEW",
+  "version": "[version]",
+  "warnings": []
+}
