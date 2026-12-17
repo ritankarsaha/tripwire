@@ -3,6 +3,7 @@
 
 # rust
 /target/
+/fuzz/target/
 
 # secrets
 .env
@@ -10,6 +11,14 @@
 *.pem
 *.key
 
-docs
-private
-CLAUDE.md
+# kept private
+/docs/repo-scanner-plan.md
+/docs/claude-code-build-prompt.md
+/CLAUDE.md
+/fuzz/corpus/
+/fuzz/artifacts/
+
+# editor and tool leftovers
+.DS_Store
+*.snap.new
+*.pending-snap

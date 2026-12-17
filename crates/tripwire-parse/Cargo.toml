@@ -1,10 +1,16 @@
 [package]
 name = "tripwire-parse"
-description = "Bounded parsers (JSONC, TOML, YAML, shell, JS) for Tripwire."
+description = "Bounded parsers (JSONC, TOML, YAML) that normalise to one tree for Tripwire."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
+
+[dependencies]
+jsonc-parser.workspace = true
+saphyr-parser.workspace = true
+thiserror.workspace = true
+toml.workspace = true
 
 [lints]
 workspace = true

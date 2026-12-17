@@ -5,7 +5,7 @@ members = ["crates/*"]
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.89"
 license = "Apache-2.0"
 keywords = ["security", "supply-chain", "scanner", "malware"]
 categories = ["command-line-utilities", "development-tools"]
@@ -13,12 +13,21 @@ categories = ["command-line-utilities", "development-tools"]
 [workspace.dependencies]
 tripwire-core = { path = "crates/tripwire-core", version = "0.1.0" }
 tripwire-ingest = { path = "crates/tripwire-ingest", version = "0.1.0" }
+tripwire-parse = { path = "crates/tripwire-parse", version = "0.1.0" }
+tripwire-rules = { path = "crates/tripwire-rules", version = "0.1.0" }
+globset = "0.4"
+regex = "1"
 
 clap = { version = "4", features = ["derive"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"
 tempfile = "3"
+insta = "1"
+walkdir = "2"
+jsonc-parser = "0.34"
+saphyr-parser = "0.4"
+toml = "1"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
