@@ -1,0 +1,9 @@
+name: fixture
+on:
+  pull_request:
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Echo the title
+        run: echo "TRIPWIRE-FIXTURE ${{ github.event.pull_request.title }}"

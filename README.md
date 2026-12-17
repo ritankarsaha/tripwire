@@ -4,7 +4,7 @@ A Rust CLI that scans a repository **before** you open or run it, and reports wh
 
 It exists because fake-recruiter "take-home" repos (the DPRK "Contagious Interview" campaign) run code the moment a developer opens a folder in VS Code or runs `npm install`.
 
-> **Status: M0 (skeleton).** Only `tripwire scan <path>` exists, and it has no detection rules yet, so every readable folder reports CLEAN. Do not rely on it for anything until the first rules land in M1.
+> **Status: M1 (safe ingest and first triggers).** Tripwire finds code that runs when a folder is opened or installed: VS Code tasks, npm lifecycle scripts, agent and MCP configs, devcontainer and CI hooks, git hooks and build configs. It does not yet analyse *what* that code does (fetch-and-execute, credential theft); that is M2. Expect false positives until the M3 benign corpus.
 
 ## What CLEAN means
 
@@ -13,16 +13,43 @@ It exists because fake-recruiter "take-home" repos (the DPRK "Contagious Intervi
 ## Usage
 
 ```bash
-tripwire scan <path>
+tripwire scan <path> [--json] [--fail-on review|suspicious|malicious] [--rules <dir>]
+tripwire rules list | explain <ID> | test
+```
+
+```console
+$ tripwire scan ./take-home-assignment
+Verdict: SUSPICIOUS
+2 finding(s); strongest: TRG-001 VS Code task runs when the folder opens (.vscode/tasks.json:9).
+...
+$ echo $?
+20
 ```
 
 | Verdict | Exit code |
 | --- | --- |
 | CLEAN | 0 |
-| scan failed or hit a limit | 1 |
+| scan failed or hit a limit (`INCOMPLETE`) | 1 |
 | REVIEW | 10 |
 | SUSPICIOUS | 20 |
 | MALICIOUS-LIKELY | 30 |
+
+Scan a repository **before** you open it in an editor or run `npm install`. See [docs/usage.md](docs/usage.md) for options, JSON output, limits and CI use.
+
+## What it looks for today
+
+| ID | Trigger |
+| --- | --- |
+| TRG-001 / 002 | VS Code `folderOpen` tasks; settings that allow automatic tasks or disable Workspace Trust |
+| TRG-003 | Agent and MCP configs that run a command (`.claude`, `.cursor`, `.mcp.json`) |
+| TRG-004 | npm `preinstall` / `install` / `postinstall` / `prepare` scripts (not `tsc`, `husky`, `node-gyp rebuild`...) |
+| TRG-005 | Build and dev configs using `eval`, process spawn or `curl \| sh` |
+| TRG-006 / 011 | Committed git hooks; `core.hooksPath` |
+| TRG-007 | GitHub workflow injection and `pull_request_target` misuse |
+| TRG-008 / 012 | devcontainer host-side and container lifecycle commands |
+| TRG-009 / 010 | Python `setup.py` and `.pth`; Rust `build.rs` (low weight) |
+
+Full table with what each rule deliberately ignores: [docs/rules.md](docs/rules.md). Rules are YAML, so adding one needs no Rust: [docs/writing-rules.md](docs/writing-rules.md).
 
 ## Design rules
 
@@ -43,8 +70,9 @@ The package is `tripwire-cli` and installs a `tripwire` binary (the crates.io na
 
 ## Documentation
 
-- `CLAUDE.md`: build prompt and hard rules
-- `docs/repo-scanner-plan.md`: threat model, rule catalog, architecture, milestones
+- [docs/usage.md](docs/usage.md): scanning, verdicts, exit codes, JSON, limits
+- [docs/rules.md](docs/rules.md): rule catalog and known limits
+- [docs/writing-rules.md](docs/writing-rules.md): rule format, expression language, fixtures, a worked example
 - `SECURITY.md`: reporting a vulnerability in Tripwire itself
 
 Licensed under Apache-2.0.

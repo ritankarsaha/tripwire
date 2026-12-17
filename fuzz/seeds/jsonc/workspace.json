@@ -1,0 +1,14 @@
+{
+  "folders": [{ "path": "." }],
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "workspace-check",
+        "type": "shell",
+        "command": "echo 'TRIPWIRE-FIXTURE harmless marker'",
+        "runOptions": { "runOn": "folderOpen" }
+      }
+    ]
+  }
+}
